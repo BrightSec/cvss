@@ -55,4 +55,12 @@ describe('validator v2', () => {
       validate(`${cvss}/E:U/RL:OF/RC:UC/CDP:N/TD:L/CR:H/IR:ND/AR:L`)
     ).not.to.throw();
   });
+
+  ['AV:', 'AV'].forEach((metric) => {
+    it(`should produce exception on ${metric} with no value`, () => {
+      expect(() => validate(cvss.replace('AV:N', metric))).to.throw(
+        /Invalid value.*AV/
+      );
+    });
+  });
 });
