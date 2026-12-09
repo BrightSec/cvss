@@ -25,9 +25,9 @@ export const parseMetrics = (vectorStr: string): KeyValue<string, string>[] =>
       return { key: '', value: '' };
     }
 
-    const parts = metric.split(':');
+    const [key, ...value] = metric.split(':');
 
-    return { key: parts[0], value: parts[1] };
+    return { key, value: value.join(':') };
   });
 
 export const parseMetricsAsMap = (cvssStr: string): Map<string, string> =>
