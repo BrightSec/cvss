@@ -53,11 +53,11 @@ const checkMetricsValues = (
   humanizer?: Humanizer
 ): void => {
   metrics.forEach((metric: string) => {
-    const userValue = metricsMap.get(metric);
-    if (!userValue) {
+    if (!metricsMap.has(metric)) {
       return;
     }
-    if (!metricsValues[metric].includes(userValue)) {
+    const userValue = metricsMap.get(metric);
+    if (!userValue || !metricsValues[metric].includes(userValue)) {
       let errorMsg = '';
       if (humanizer) {
         const allowedValuesHumanized = metricsValues[metric]

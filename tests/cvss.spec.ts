@@ -175,6 +175,17 @@ describe('calculateBaseScore()', () => {
       expect(score).to.equal(expectedScore);
     });
   });
+
+  [
+    'CVSS:3.0/AV:/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H',
+    'CVSS:3.1/AV/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H',
+    'CVSS:4.0/AV:/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N',
+    'CVSS:2.0/AV:/AC:L/Au:N/C:P/I:P/A:P'
+  ].forEach((vector) => {
+    it(`should throw instead of scoring ${vector}`, () => {
+      expect(() => calculateBaseScore(vector)).to.throw(/Invalid value/);
+    });
+  });
 });
 
 describe('calculateTemporalScore()', () => {

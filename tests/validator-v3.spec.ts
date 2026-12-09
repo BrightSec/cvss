@@ -63,4 +63,14 @@ describe('validator v3', () => {
       )
     ).not.to.throw();
   });
+
+  ['3.0', '3.1'].forEach((version) => {
+    ['AV:', 'AV'].forEach((metric) => {
+      it(`should produce exception on ${metric} with no value in ${version}`, () => {
+        expect(() =>
+          validate(cvss.replace('3.1', version).replace('AV:N', metric))
+        ).to.throw(/Invalid value.*AV/);
+      });
+    });
+  });
 });
